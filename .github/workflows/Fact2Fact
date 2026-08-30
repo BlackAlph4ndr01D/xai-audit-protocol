@@ -27,4 +27,6 @@ model_poisoned = LogisticRegression().fit(X_poisoned, y_poisoned)
 
 # 4. Quantifying the Impact of Semantic Weight / Bias Shift on Gaza Conflict Outputs
 print("Clean ground-truth parameter weights:", model_clean.coef_)
+
+[Fact to Fact](https://github.com/BlackAlph4ndr01D/xai-audit-protocol/wiki/Fact-to-Fact)
 print("Parameter weights after state-sponsored payload poisoning:", model_poisoned.coef_)
