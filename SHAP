@@ -1,0 +1,33 @@
+import shap
+import xgboost as xgb
+import pandas as pd
+import matplotlib.pyplot as plt
+
+# Contoh dataset (simulasi data Lavender)
+data = pd.DataFrame({
+    'lokasi_hotspot': [1, 0, 1, 1],
+    'pola_komunikasi_malam': [1, 1, 0, 1],
+    'usia': [25, 19, 34, 22],
+    'jenis_kelamin_pria': [1, 1, 1, 0],
+    'target': [1, 1, 0, 1]  # 1 = target mati
+})
+
+X = data.drop('target', axis=1)
+y = data['target']
+
+# Training model sederhana
+model = xgb.XGBClassifier().fit(X, y)
+
+# SHAP Explainer
+explainer = shap.TreeExplainer(model)
+shap_values = explainer.shap_values(X)
+
+# Visualisasi 1: Force Plot (satu prediksi)
+shap.initjs()
+shap.force_plot(explainer.expected_value, shap_values[0], X.iloc[0])
+
+# Visualisasi 2: Summary Plot (global)
+shap.summary_plot(shap_values, X)
+
+# Visualisasi 3: Dependence Plot
+shap.dependence_plot('lokasi_hotspot', shap_values, X)
